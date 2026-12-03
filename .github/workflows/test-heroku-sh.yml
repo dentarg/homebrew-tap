@@ -1,0 +1,37 @@
+name: Test heroku-sh
+
+on:
+  push:
+    paths:
+      - Formula/heroku-sh.rb
+      - .github/workflows/test-heroku-sh.yml
+  pull_request:
+    paths:
+      - Formula/heroku-sh.rb
+      - .github/workflows/test-heroku-sh.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - macos-15-intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: Homebrew/actions/setup-homebrew@848c272c7bfe984a197bd4d16383f4c106ec61e6 # 2026.09.21.1
+      - name: Install and test formula
+        run: node scripts/brew-test.mjs heroku-sh

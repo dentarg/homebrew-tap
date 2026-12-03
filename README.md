@@ -5,6 +5,7 @@
 | `heroku` | the Heroku CLI with dentarg's local fixes (this README up to [Spinel](#spinel)) |
 | `spinel` | [Spinel](https://github.com/matz/spinel), the Ruby AOT compiler, a daily snapshot of `master` |
 | `sparoid` | the [sparoid.rb](https://github.com/dentarg/sparoid.rb) client compiled with Spinel, no Ruby needed |
+| `heroku-sh` | the Heroku CLI as a [single shell script](https://github.com/dentarg/heroku-cli/tree/shell-port), no dependencies on macOS 15+ |
 
 Heroku CLI packages published immutable source releases from
 [dentarg/heroku-cli](https://github.com/dentarg/heroku-cli). The fork owns upstream
@@ -177,6 +178,20 @@ Locally, from a clean matz/spinel checkout:
 node scripts/prepare-spinel.mjs /path/to/spinel
 node scripts/brew-test.mjs spinel releases/spinel-VERSION/spinel-VERSION.tar.xz
 ```
+
+## heroku-sh
+
+```sh
+brew install dentarg/tap/heroku-sh
+```
+
+A bash port of the common Heroku CLI commands from the `shell-port` branch of
+dentarg/heroku-cli. It needs only curl and jq, which macOS 15 and later ship;
+older macOS and Linux get jq from Homebrew. It installs `heroku`, so it
+conflicts with the `heroku` formula. The formula pins a commit of that branch;
+to update it, change `url`, `version` and `sha256` in `Formula/heroku-sh.rb`.
+**Test heroku-sh** installs and tests it on macOS and Linux whenever the
+formula changes.
 
 ## sparoid
 
